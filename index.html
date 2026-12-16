@@ -335,5 +335,6 @@ else if(el.dataset.ov){const r=cur(t).reqs.find(x=>x.id===el.dataset.ov);r.ov=el
 else if(el.dataset.tk){const x=t.tasks.find(k=>k.id===el.dataset.tk);x[el.dataset.f]=el.type==='checkbox'?el.checked:el.value.slice(0,200)}
 else if(el.dataset.a==='ack'){cur(t).ack=el.checked;log('Reviewed amendment changes')}
 else return;save();render()});
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-a=lo],[data-a=forgot]');if(!b)return;if(b.dataset.a==='lo'){e.preventDefault();e.stopImmediatePropagation();if(sb)await sb.auth.signOut();return}const email=$('#email')?.value.trim();if(!email){$('#authmsg').textContent='Enter your email address first.';return}const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});$('#authmsg').textContent=error?error.message:'Password reset email sent if this address has an account.'},true);\nrender();boot();
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a=lo],[data-a=forgot]');if(!b)return;if(b.dataset.a==='lo'){e.preventDefault();e.stopImmediatePropagation();if(sb)await sb.auth.signOut();return}const email=$('#email')?.value.trim();if(!email){$('#authmsg').textContent='Enter your email address first.';return}const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});$('#authmsg').textContent=error?error.message:'Password reset email sent if this address has an account.'},true);
+render();boot();
 </script></body></html>
