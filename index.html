@@ -127,7 +127,7 @@ const api=(m,p,b)=>fetch(p,{method:m,headers:{'content-type':'application/json',
 let me={setup:false,authed:false,mfa:false,totp:false},stVer=0,step='pw',sec={};
 async function load(){const {data,error}=await sb.from('workspace_data').select('data').eq('user_id',auth.uid).maybeSingle();if(error)throw error;if(data?.data)S=Object.assign(S,data.data);return !!data?.data}
 function persist(){clearTimeout(svT);if(auth.state!=='in'||mode!=='supabase'||!sb)return;svT=setTimeout(async()=>{try{const {error}=await sb.from('workspace_data').upsert({user_id:auth.uid,data:S,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;if(warn){warn='';render()}}catch(e){warn='Could not save securely. Check your connection and Supabase database policies.';render()}},700)}
-let mode='supabase',sb=null,me={setup:false,authed:false,mfa:false,totp:false},stVer=0,step='in',sec={};
+let mode='supabase',sb=null;step='in';
 async function begin2fa(){try{sec=await api('POST','/api/2fa/begin')}catch(e){err=e.message}}
 async function boot(){
  const cfg=window.BIDSUTRA_SUPABASE||{};
