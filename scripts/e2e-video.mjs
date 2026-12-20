@@ -47,6 +47,7 @@ try {
   });
   assert.equal(pdfCheck.pageCount, 2, 'PDF.js should read both synthetic tender pages');
   const allPdfText = pdfCheck.pages.join(' ');
+  console.log('PDF.js extracted text:', JSON.stringify(allPdfText));
   for (const clause of ['Udyam registration', 'INR 25 lakh', 'EMD', 'ISO 9001', 'two similar completed supply orders', 'manufacturer']) {
     assert.ok(allPdfText.toLowerCase().includes(clause.toLowerCase()), `PDF.js did not extract expected clause: ${clause}`);
   }
