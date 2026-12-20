@@ -29,7 +29,9 @@ Only the Supabase publishable/anon key belongs in the browser. Never commit serv
 
 ## Verification
 
-Use the checklist in `SUPABASE_SETUP.md`: sign up, confirm email, sign in, refresh, save and reload data, sign out, test password reset, and verify isolation with a second account.
+- GitHub Actions runs the frontend checks and a Playwright browser smoke test against the static app.
+- The browser test checks the landing page, sign-up flow, required email field, and 10-character password minimum. It records a 1280×720 video and screenshot; open the `BidSutra browser video` workflow run to download the `bidsutra-browser-test-video` artifact (kept for 14 days).
+- Use the checklist in `SUPABASE_SETUP.md` for the full authenticated flow: sign up, confirm email, sign in, refresh, save and reload data, sign out, test password reset, and verify isolation with a second account.
 
 ## Product notice
 
