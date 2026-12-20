@@ -74,7 +74,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding /ToUnicode 8 0 R >>
 endobj
 8 0 obj
-<< /Length 339 >>
+<< /Length 375 >>
 stream
 /CIDInit /ProcSet findresource begin
 12 dict begin
@@ -88,6 +88,9 @@ endcodespacerange
 1 beginbfrange
 <20> <7E> <0020>
 endbfrange
+1 beginbfchar
+<74> <0054>
+endbfchar
 endcmap
 CMapName currentdict /CMap defineresource pop
 end
@@ -108,5 +111,5 @@ xref
 trailer
 << /Size 9 /Root 1 0 R >>
 startxref
-2301
+2337
 %%EOF
