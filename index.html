@@ -149,6 +149,33 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 @media(min-width:641px) and (max-width:900px){.bar nav{flex-wrap:wrap}.grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
 button,.btn,a,summary,input,select{touch-action:manipulation}
 button,.btn{min-height:40px}
+
+/* Mobile-only motion and touch polish: desktop/tablet styling stays unchanged */
+@media(max-width:640px){
+  @media(prefers-reduced-motion:no-preference){
+    .bar{animation:bs-mobile-drop .42s cubic-bezier(.2,.8,.2,1) both}
+    main>.card,main>.grid>.card,.wf .card,.sv .card{
+      animation:bs-mobile-rise .48s cubic-bezier(.2,.75,.25,1) both;
+    }
+    main>.card:nth-child(2),main>.grid>.card:nth-child(2){animation-delay:.06s}
+    main>.card:nth-child(3),main>.grid>.card:nth-child(3){animation-delay:.1s}
+    .tabs button,.bar nav a,.btn,button{
+      transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+    }
+    button:active,.btn:active,.bar nav a:active,.tabs button:active{
+      transform:scale(.97);filter:brightness(.96)
+    }
+    .drop{transition:border-color .2s ease,background .2s ease,transform .2s ease}
+    .drop:active{transform:scale(.99)}
+  }
+  .bar nav{scroll-snap-type:x proximity}
+  .bar nav a,.tabs button{scroll-snap-align:start}
+  button,.btn,a,summary{ -webkit-tap-highlight-color:transparent }
+  input,select,textarea{font-size:16px!important}
+  :focus-visible{outline:3px solid #F5A400;outline-offset:3px}
+}
+@keyframes bs-mobile-drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bs-mobile-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 </style></head><body>
 <header><div class="bar"><span class="logo"><svg width='30' height='30' viewBox='0 0 48 48' aria-hidden='true'><rect width='48' height='48' rx='14' fill='#3B3FD8'/><path d='M15 10h14l7 7v21a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z' fill='#F2F1F8'/><path d='M29 10v7h7z' fill='#5B5FF0'/><path d='M19 29l4.5 4.5L32 24' stroke='#3B3FD8' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>BidSutra</span><nav id="nav"></nav></div></header>
 <noscript><main style="max-width:640px;margin:40px auto;padding:0 16px;font-family:sans-serif"><h1>BidSutra</h1><p>BidSutra is a tender readiness workspace for Indian MSMEs. It reads tender PDFs, lists each requirement with its page number, compares it with your business profile and builds a preparation checklist. Please enable JavaScript to use it.</p></main></noscript>
