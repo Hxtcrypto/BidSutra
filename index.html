@@ -128,20 +128,23 @@ function swap(){const a=$('#app');a.classList.remove('in');void a.offsetWidth;a.
 const bz=()=>{const m=/(\d+) of (\d+)/.exec(busy);return esc(busy)+(m?`<div class="prog"><i style="width:${Math.round(m[1]/m[2]*100)}%"></i></div>`:'')};
 const api=(m,p,b)=>fetch(p,{method:m,headers:{'content-type':'application/json','x-bs':'1'},body:b?JSON.stringify(b):undefined,credentials:'same-origin'}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(j.error||'Request failed'),{status:r.status});return j});
 let me={setup:false,authed:false,mfa:false,totp:false},stVer=0,step='pw',sec={};
-async function load(){const {data,error}=await sb.from('workspace_data').select('data').eq('user_id',auth.uid).maybeSingle();if(error)throw error;if(data?.data)S=Object.assign(S,data.data);return !!data?.data}
-function persist(){clearTimeout(svT);if(auth.state!=='in'||mode!=='supabase'||!sb)return;svT=setTimeout(async()=>{try{const {error}=await sb.from('workspace_data').upsert({user_id:auth.uid,data:S,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;if(warn){warn='';render()}}catch(e){warn='Could not save securely. Check your connection and Supabase database policies.';render()}},700)}
+async function load(){if(!sb||!auth.uid)throw Error('Your account session is not ready. Sign in again.');const {data,error}=await sb.from('workspace_data').select('data').eq('user_id',auth.uid).maybeSingle();if(error)throw error;if(data?.data){const d=data.data;if(!d||typeof d!=='object'||!d.profile||!Array.isArray(d.tenders)||!Array.isArray(d.audit))throw Error('Your saved workspace has an invalid format. Contact support before changing it.');S={profile:Object.assign({company:'',category:'',regions:'',band:'',years:'',certs:[]},d.profile),tenders:d.tenders,audit:d.audit}}return !!data?.data}
+function persist(){clearTimeout(svT);if(auth.state!=='in'||mode!=='supabase'||!sb||!auth.uid)return;const uid=auth.uid,payload=JSON.parse(JSON.stringify(S));svT=setTimeout(async()=>{if(auth.state!=='in'||auth.uid!==uid||!sb)return;try{const {error}=await sb.from('workspace_data').upsert({user_id:uid,data:payload,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;if(warn){warn='';render()}}catch(e){if(auth.state==='in'&&auth.uid===uid){warn='Save failed: '+(e.message||'check your connection and workspace_data RLS policies.');render()}}},700)}
 let mode='supabase',sb=null;step='in';
 async function begin2fa(){try{sec=await api('POST','/api/2fa/begin')}catch(e){err=e.message}}
 async function boot(){
  const cfg=window.BIDSUTRA_SUPABASE||{};
- if(!window.supabase?.createClient||!cfg.url||!cfg.anonKey||cfg.url.includes('YOUR_')||cfg.anonKey.includes('YOUR_')){auth.state='nodb';err='Supabase is not configured yet. Add your project URL and anon key in supabase-config.js, then reload.';render();return}
- sb=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- const {data:{session},error}=await sb.auth.getSession();if(error)throw error;
- if(session){auth.uid=session.user.id;auth.state='in';await load();render()}else{auth.state='out';render()}
- sb.auth.onAuthStateChange((event,session)=>{setTimeout(async()=>{
-  if(event==='SIGNED_OUT'){auth.uid=null;auth.state='out';S={profile:{company:'',category:'',regions:'',band:'',years:'',certs:[]},tenders:[],audit:[]};renderOut();return}
-  if(event==='PASSWORD_RECOVERY'){step='reset';auth.uid=session?.user?.id||auth.uid;openAuth('reset');return}if(session&&['SIGNED_IN','INITIAL_SESSION'].includes(event)){auth.uid=session.user.id;auth.state='in';try{await load();closeAuth();render()}catch(e){auth.state='nodb';err='Could not load your private workspace. Check the workspace_data table and RLS policies.';render()}}
- },0)});
+ if(!window.supabase?.createClient||!cfg.url||!cfg.anonKey||cfg.url.includes('YOUR_')||cfg.anonKey.includes('YOUR_')){auth.state='nodb';err='Supabase is not configured. Check supabase-config.js and reload.';render();return}
+ try{
+  sb=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  const {data:{session},error}=await sb.auth.getSession();if(error)throw error;
+  if(session){auth.uid=session.user.id;auth.state='in';await load();render()}else{auth.state='out';render()}
+  sb.auth.onAuthStateChange((event,session)=>{setTimeout(async()=>{
+   if(event==='SIGNED_OUT'){clearTimeout(svT);auth.uid=null;auth.state='out';S={profile:{company:'',category:'',regions:'',band:'',years:'',certs:[]},tenders:[],audit:[]};renderOut();return}
+   if(event==='PASSWORD_RECOVERY'){step='reset';auth.uid=session?.user?.id||auth.uid;openAuth('reset');return}
+   if(session&&['SIGNED_IN','INITIAL_SESSION'].includes(event)){auth.uid=session.user.id;auth.state='in';try{await load();closeAuth();render()}catch(e){auth.state='nodb';err='Could not load your private workspace: '+(e.message||'check workspace_data and its RLS policies.');render()}}
+  },0)});
+ }catch(e){auth.state='out';err='BidSutra could not connect to Supabase: '+(e.message||'check your connection and project configuration.');render()}
 }
 async function enter(){try{if(mode!=='local')await load();auth.state='in';if(mode==='local')idle()}catch(e){auth.state='nodb';err='Could not read the local database: '+e.message}closeAuth();swap();render()}
 function vPanel(){return `<h2>Your BidSutra workspace</h2><p class='mu'>Sign in or create a free account to securely access your tenders.</p>${err?`<div class='err'>${esc(err)}</div>`:''}<div class='row'><button data-a='auth' data-i='in'>Log in</button><button class='g' data-a='auth' data-i='up'>Create account</button></div>`}
