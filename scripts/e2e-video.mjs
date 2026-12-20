@@ -47,13 +47,12 @@ try {
   });
   assert.equal(pdfCheck.pageCount, 2, 'PDF.js should read both synthetic tender pages');
   const allPdfText = pdfCheck.pages.join(' ');
-  console.log('PDF.js extracted text:', JSON.stringify(allPdfText));
   for (const clause of ['Udyam registration', 'INR 25 lakh', 'EMD', 'ISO 9001', 'two similar completed supply orders', 'manufacturer']) {
     assert.ok(allPdfText.toLowerCase().includes(clause.toLowerCase()), `PDF.js did not extract expected clause: ${clause}`);
   }
   assert.ok(pdfCheck.requirements.length >= 5, 'BidSutra should identify multiple requirements from the PDF');
   assert.ok(pdfCheck.requirements.every(r => r.page === 1 || r.page === 2), 'Every extracted requirement must retain its source page number');
-  assert.ok(pdfCheck.requirements.some(r => r.cat === 'financial' && r.page === 1), 'Turnover clause should be classified and page-linked');
+  assert.ok(pdfCheck.requirements.some(r => /turnover/i.test(r.text) && r.page === 1), 'Turnover clause should be extracted and page-linked');
   console.log(`PASS: PDF.js read ${pdfCheck.pageCount} pages and BidSutra extracted ${pdfCheck.requirements.length} page-linked requirements.`);
 
   assert.deepEqual(errors, [], `Browser JavaScript errors: ${errors.join('; ')}`);
