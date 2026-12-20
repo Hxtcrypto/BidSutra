@@ -106,7 +106,50 @@ body.out header,body.out main,body.out footer{display:none}#land{display:none}bo
 .L .lbar button.g:hover{box-shadow:inset 0 -2px #F5A400}.si .n{transition:color .25s}.si:hover .n{color:#F5A400}.cd{transition:box-shadow .25s}.cd:hover{box-shadow:0 18px 40px #14173f26}
 @media (prefers-reduced-motion:no-preference){.ct{transition:transform .2s,box-shadow .2s}.ct:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:8px 8px 0 #14173f33}.chip{transition:filter .2s}}
 html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-#authp .apb{max-width:430px}#authp input{padding:12px}@media(max-width:800px){.ap{min-height:100vh}.apr{padding:64px 24px 32px}}</style></head><body>
+#authp .apb{max-width:430px}#authp input{padding:12px}@media(max-width:800px){.ap{min-height:100vh}.apr{padding:64px 24px 32px}}
+/* Mobile and small-screen workspace ergonomics */
+@media(max-width:640px){
+  html,body{max-width:100%;overflow-x:hidden}
+  .bar{gap:8px;padding:10px 12px;align-items:center}
+  .bar nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 0 4px;scrollbar-width:thin}
+  .bar nav a{flex:0 0 auto;white-space:nowrap;padding:9px 12px}
+  #syncstate{font-size:11px;line-height:1.2;max-width:118px;text-align:right}
+  .bar button[data-a=lo]{margin-left:0!important;padding:8px 12px;white-space:nowrap}
+  main{padding:16px 12px 44px}
+  .card{padding:13px;margin-bottom:12px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .row{align-items:stretch}
+  .row>*{min-width:0}
+  .row input:not([type=checkbox]),.row select{min-width:0;flex:1 1 150px}
+  .tabs{overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+  .tabs button{flex:0 0 auto;min-height:42px}
+  .drop{padding:20px 12px}
+  .scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  table{min-width:560px}
+  .ap{grid-template-columns:1fr;min-height:100dvh}
+  .apr{padding:64px 18px 28px;min-height:100dvh}
+  .apb{max-width:460px}
+  .apx{top:12px;right:12px}
+  .lh{min-height:620px;height:100svh;padding:0 14px}
+  .lbar{gap:10px;flex-wrap:wrap}
+  .lbar .ln{gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .hw .hh{font-size:17vw}
+  .lbot{gap:14px;align-items:flex-end}
+  .lbot p{max-width:55%}
+  .cb{padding:11px 18px!important}
+  .cg{grid-template-columns:1fr}
+  .cw{height:auto;min-height:0;margin-bottom:18px}
+  .cd{position:relative!important;top:auto!important;padding:14px;border-radius:22px}
+  .wf{padding:64px 12px 0}
+  .sv{padding:64px 14px}
+  .si{gap:14px;padding:22px 0}
+  .si .n{font-size:42px;min-width:1.1em}
+  .stamp{display:none}
+}
+@media(min-width:641px) and (max-width:900px){.bar nav{flex-wrap:wrap}.grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+button,.btn,a,summary,input,select{touch-action:manipulation}
+button,.btn{min-height:40px}
+</style></head><body>
 <header><div class="bar"><span class="logo"><svg width='30' height='30' viewBox='0 0 48 48' aria-hidden='true'><rect width='48' height='48' rx='14' fill='#3B3FD8'/><path d='M15 10h14l7 7v21a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z' fill='#F2F1F8'/><path d='M29 10v7h7z' fill='#5B5FF0'/><path d='M19 29l4.5 4.5L32 24' stroke='#3B3FD8' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>BidSutra</span><nav id="nav"></nav></div></header>
 <noscript><main style="max-width:640px;margin:40px auto;padding:0 16px;font-family:sans-serif"><h1>BidSutra</h1><p>BidSutra is a tender readiness workspace for Indian MSMEs. It reads tender PDFs, lists each requirement with its page number, compares it with your business profile and builds a preparation checklist. Please enable JavaScript to use it.</p></main></noscript>
 <div id="land"></div>
@@ -130,9 +173,11 @@ const api=(m,p,b)=>fetch(p,{method:m,headers:{'content-type':'application/json',
 let me={setup:false,authed:false,mfa:false,totp:false},stVer=0,step='pw',sec={};
 async function load(){if(!sb||!auth.uid)throw Error('Your account session is not ready. Sign in again.');const {data,error}=await sb.from('workspace_data').select('data').eq('user_id',auth.uid).maybeSingle();if(error)throw error;if(data?.data){const d=data.data;if(!d||typeof d!=='object'||!d.profile||!Array.isArray(d.tenders)||!Array.isArray(d.audit))throw Error('Your saved workspace has an invalid format. Contact support before changing it.');S={profile:Object.assign({company:'',category:'',regions:'',band:'',years:'',certs:[]},d.profile),tenders:d.tenders,audit:d.audit}}return !!data?.data}
 let saveChain=Promise.resolve();
-async function writeWorkspace(uid,payload){if(auth.state!=='in'||auth.uid!==uid||!sb)return;const {error}=await sb.from('workspace_data').upsert({user_id:uid,data:payload,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;if(warn){warn='';render()}}
-function persist(){clearTimeout(svT);if(auth.state!=='in'||mode!=='supabase'||!sb||!auth.uid)return;const uid=auth.uid,payload=JSON.parse(JSON.stringify(S));svT=setTimeout(()=>{saveChain=saveChain.then(()=>writeWorkspace(uid,payload)).catch(e=>{if(auth.state==='in'&&auth.uid===uid){warn='Save failed: '+(e.message||'check your connection and workspace_data RLS policies.');render()}})},700)}
-async function flushPersist(){clearTimeout(svT);if(auth.state!=='in'||mode!=='supabase'||!sb||!auth.uid)return;const uid=auth.uid,payload=JSON.parse(JSON.stringify(S));saveChain=saveChain.then(()=>writeWorkspace(uid,payload));await saveChain}
+let syncState='saved';
+function setSyncState(value){syncState=value;const el=$('#syncstate');if(el)el.textContent=value;}
+async function writeWorkspace(uid,payload){if(auth.state!=='in'||auth.uid!==uid||!sb)return;const {error}=await sb.from('workspace_data').upsert({user_id:uid,data:payload,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;setSyncState('Saved to account');if(warn){warn='';render()}}
+function persist(){clearTimeout(svT);if(auth.state!=='in'||mode!=='supabase'||!sb||!auth.uid)return;if(!navigator.onLine){setSyncState('Offline · changes pending');return}setSyncState('Saving…');const uid=auth.uid,payload=JSON.parse(JSON.stringify(S));svT=setTimeout(()=>{saveChain=saveChain.then(()=>writeWorkspace(uid,payload)).catch(e=>{if(auth.state==='in'&&auth.uid===uid){setSyncState('Save failed · retry');warn='Save failed: '+(e.message||'check your connection and workspace_data RLS policies.');render()}})},700)}
+async function flushPersist(){clearTimeout(svT);if(auth.state!=='in'||mode!=='supabase'||!sb||!auth.uid)return;const uid=auth.uid,payload=JSON.parse(JSON.stringify(S));saveChain=saveChain.then(()=>writeWorkspace(uid,payload));await saveChain;setSyncState('Saved to account')}
 let mode='supabase',sb=null;step='in';
 async function begin2fa(){try{sec=await api('POST','/api/2fa/begin')}catch(e){err=e.message}}
 async function boot(){
@@ -154,7 +199,10 @@ function vPanel(){return `<h2>Your BidSutra workspace</h2><p class='mu'>Sign in 
 function vAuthPage(){const signup=step==='up',reset=step==='reset';return `<div class='apl'><span class='logo'>${LOGO}BidSutra</span><div><h2>Bid with clarity.</h2><ul><li>Your own private tender workspace</li><li>Secure account-based access</li><li>Existing tender tools stay unchanged</li></ul></div><small>BidSutra is an information and workflow aid.</small></div><div class='apr'><button class='g apx' data-a='authx'>Close</button><div class='apb'><span class='logo apm'>${LOGO}BidSutra</span><div class='seg'><button class='${signup?'g':'on'}' data-a='auth' data-i='in'>Log in</button><button class='${signup?'on':'g'}' data-a='auth' data-i='up'>Sign up</button></div><h1>${reset?'Choose a new password':signup?'Create your account':'Welcome back'}</h1><p class='mu'>${reset?'Set a new password for your BidSutra account.':signup?'Use your email and a strong password.':'Log in to open your private workspace.'}</p><form id='lf'>${reset?'':'<label for="email">Email address</label><input id="email" type="email" autocomplete="email" maxlength="254" required>'}<label for='pw' style='margin-top:12px'>${reset?'New password':'Password'}</label><input id='pw' type='password' minlength='10' maxlength='128' autocomplete='${signup||reset?'new-password':'current-password'}' required><button style='width:100%;margin-top:16px'>${reset?'Update password':signup?'Create account':'Log in'}</button></form>${reset?'':"<button class='g' data-a='forgot' style='margin-top:12px;width:100%'>Forgot password?</button>"}<div id='authmsg' class='mu' style='margin-top:12px' aria-live='polite'>${esc(err)}</div></div></div>`}
 document.addEventListener('submit',async e=>{if(e.target.id!=='lf')return;e.preventDefault();err='';const email=$('#email')?.value.trim()||'',password=$('#pw').value,btn=e.target.querySelector('button');btn.disabled=true;try{if(step==='reset'){const {error}=await sb.auth.updateUser({password});if(error)throw error;$('#authmsg').textContent='Password updated. You can now continue using BidSutra.';closeAuth();return}else if(step==='up'){const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;if(data.session){auth.uid=data.user.id;auth.state='in';await load();closeAuth();render()}else{$('#authmsg').textContent='Account created. Check your email to confirm your address, then log in.'}}else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error}}catch(x){$('#authmsg').textContent=x.message||'Authentication failed.'}finally{btn.disabled=false}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a=lo],[data-a=recdone]');if(!b)return;if(b.dataset.a==='recdone')return enter();b.disabled=true;try{if(mode==='supabase'&&sb){await flushPersist();const {error}=await sb.auth.signOut();if(error)throw error}else await api('POST','/api/logout');location.reload()}catch(x){b.disabled=false;err='Could not safely sign out: '+(x.message||'please try again.');render()}});
-document.querySelector('.bar').insertAdjacentHTML('beforeend',"<button class='g' data-a='lo' style='margin-left:auto;color:#fff;border-color:#ffffff66'>Log out</button>");
+document.querySelector('.bar').insertAdjacentHTML('beforeend',"<span id='syncstate' class='mu' role='status' aria-live='polite' style='margin-left:auto;color:#d5dcff;font-size:12px'>Cloud workspace</span><button class='g' data-a='lo' style='margin-left:0;color:#fff;border-color:#ffffff66'>Log out</button>");
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&auth.state==='in')flushPersist().catch(()=>setSyncState('Save pending · reopen online'));});
+addEventListener('online',()=>{if(auth.state==='in'){setSyncState('Back online · syncing');persist()}});
+addEventListener('offline',()=>{if(auth.state==='in')setSyncState('Offline · changes pending')});
 const idb=(m,v)=>new Promise((ok,no)=>{const r=indexedDB.open('bidsutra',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('k',m==='get'?'readonly':'readwrite'),st=t.objectStore('k'),q=m==='get'?st.get('rec'):st.put(v,'rec');t.oncomplete=()=>ok(q.result);t.onerror=()=>no(t.error)}});
 /*LOCAL*/
 const te=new TextEncoder(),td=new TextDecoder(),lsg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lss=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
