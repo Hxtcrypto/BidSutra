@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+
+const file = new URL('../fixtures/synthetic-msme-tender.pdf', import.meta.url);
+const pdf = fs.readFileSync(file);
+const raw = pdf.toString('latin1');
+assert.equal(raw.slice(0, 8), '%PDF-1.4', 'Fixture must be a PDF 1.4 document');
+assert.match(raw, /\/Type \/Pages[\s\S]*?\/Count 2/, 'Fixture must contain two pages');
+assert.match(raw, /SYNTHETIC TEST DOCUMENT - NOT A REAL TENDER/, 'Fixture must be clearly marked as synthetic');
+for (const clause of [
+  'Udyam registration',
+  'INR 25 lakh',
+  'EMD',
+  '90 days',
+  '15 January 2027',
+  'ISO 9001',
+  'two similar completed supply orders',
+  'manufacturer',
+]) {
+  assert.ok(raw.includes(clause), `Missing test clause: ${clause}`);
+}
+assert.match(raw, /startxref\n\d+\n%%EOF/, 'PDF must have a cross-reference table and EOF marker');
+console.log('PASS synthetic tender PDF fixture: 2 pages and all expected test clauses');

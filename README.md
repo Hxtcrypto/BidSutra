@@ -20,7 +20,7 @@ Only the Supabase publishable/anon key belongs in the browser. Never commit serv
 
 - Supabase Auth manages account creation, login, session refresh and logout.
 - `workspace_data` is protected by PostgreSQL Row Level Security. Each account can access only its own `user_id` row.
-- Tender PDFs are parsed locally in the browser; extracted data is saved to the signed-in user's private workspace.
+- Tender PDFs are parsed locally in the browser; extracted tender text and profile data are saved to the signed-in user's private Supabase workspace.
 - The SQL migration caps each workspace JSON document at 10 MiB.
 
 ## Existing local server
@@ -29,9 +29,14 @@ Only the Supabase publishable/anon key belongs in the browser. Never commit serv
 
 ## Verification
 
-- GitHub Actions runs the frontend checks and a Playwright browser smoke test against the static app.
-- The browser test checks the landing page, sign-up flow, required email field, and 10-character password minimum. It records a 1280×720 video and screenshot; open the `BidSutra browser video` workflow run to download the `bidsutra-browser-test-video` artifact (kept for 14 days).
-- Use the checklist in `SUPABASE_SETUP.md` for the full authenticated flow: sign up, confirm email, sign in, refresh, save and reload data, sign out, test password reset, and verify isolation with a second account.
+Run `npm test` with Node.js 22.13 or newer. It runs:
+- Frontend JavaScript syntax and hosted logout/save-guard checks.
+- Synthetic two-page PDF fixture integrity checks.
+- Existing local-server authentication, 2FA, CSRF, encrypted-storage, version-conflict and backup-integrity tests.
+
+The synthetic PDF at `fixtures/synthetic-msme-tender.pdf` is clearly labelled as fictional. It contains Udyam, turnover, EMD, delivery, deadline, ISO 9001, past-performance and manufacturer-authorisation clauses. It is suitable for a manual upload smoke test; fixture integrity checks alone do not prove the live browser upload flow works.
+
+For hosted end-to-end verification, use the checklist in `SUPABASE_SETUP.md`: sign up, confirm email, sign in, refresh, save and reload data, sign out, test password reset, and verify isolation with a second account. This requires access to the configured Supabase project and test email accounts.
 
 ## Product notice
 
