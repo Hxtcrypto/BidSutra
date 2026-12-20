@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hxtcrypto.github.io/BidSutra/sitemap.xml
