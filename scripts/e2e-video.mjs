@@ -16,25 +16,24 @@ page.on('pageerror', error => errors.push(error.message));
 try {
   const response = await page.goto(baseURL, { waitUntil: 'domcontentloaded', timeout: 45000 });
   assert.ok(response && response.ok(), `App returned HTTP ${response?.status()}`);
-  await page.waitForFunction(() => document.title.includes('BidSutra'), null, { timeout: 20000 });
-  await page.getByText('BidSutra', { exact: false }).first().waitFor({ state: 'visible', timeout: 20000 });
-  await page.waitForTimeout(2500);
+  await page.locator('#land h1.hh').waitFor({ state: 'visible', timeout: 20000 });
+  await page.waitForTimeout(1200);
 
-  const signup = page.getByRole('button', { name: /sign up|create account/i }).first();
-  if (await signup.isVisible().catch(() => false)) {
-    await signup.click();
-    await page.waitForTimeout(700);
-  }
-  const email = page.locator('input[type="email"]').first();
-  const password = page.locator('input[type="password"]').first();
+  // BidSutra opens on its public landing page. Open the real sign-up flow.
+  await page.locator('#land button[data-a="auth"][data-i="up"]').first().click();
+  const authPanel = page.locator('#authp');
+  await authPanel.waitFor({ state: 'visible', timeout: 10000 });
+  const email = authPanel.locator('input[type="email"]');
+  const password = authPanel.locator('input[type="password"]');
   await email.waitFor({ state: 'visible', timeout: 10000 });
   await password.waitFor({ state: 'visible', timeout: 10000 });
   assert.equal(await email.getAttribute('required'), '');
   assert.ok(Number(await password.getAttribute('minlength')) >= 10, 'Password minimum length should be enforced');
+  assert.equal(await authPanel.locator('h1').innerText(), 'Create your account');
   assert.deepEqual(errors, [], `Browser JavaScript errors: ${errors.join('; ')}`);
 
   await page.screenshot({ path: 'test-results/bidsutra-auth-screen.png', fullPage: true });
-  console.log('PASS: BidSutra loads, auth UI renders, signup fields and password validation are present.');
+  console.log('PASS: landing page loads, sign-up opens, email is required, and password minimum length is enforced.');
 } finally {
   await context.close();
   await browser.close();
