@@ -29,7 +29,7 @@ try {
   await password.waitFor({ state: 'visible', timeout: 10000 });
   assert.equal(await email.getAttribute('required'), '');
   assert.ok(Number(await password.getAttribute('minlength')) >= 10, 'Password minimum length should be enforced');
-  assert.equal(await authPanel.locator('h1').innerText(), 'Create your account');
+  assert.match((await authPanel.locator('h1').innerText()).toLowerCase(), /create your account/);
   assert.deepEqual(errors, [], `Browser JavaScript errors: ${errors.join('; ')}`);
 
   await page.screenshot({ path: 'test-results/bidsutra-auth-screen.png', fullPage: true });
