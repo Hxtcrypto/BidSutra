@@ -1,43 +1,121 @@
-%PDF-1.4
+%PDF-1.3
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<</Type /Catalog /Pages 2 0 R>>
+<<
+/F1 2 0 R /F2 3 0 R
+>>
 endobj
 2 0 obj
-<</Type /Pages /Kids [3 0 R 5 0 R] /Count 2>>
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
 endobj
 3 0 obj
-<</Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources <</Font <</F1 7 0 R>>>> /Contents 4 0 R>>
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
 endobj
 4 0 obj
-<</Length 692>>
-stream
-BT /F1 18 Tf 54 740 Td (SYNTHETIC TEST DOCUMENT - NOT A REAL TENDER) Tj 0 -34 Td /F1 15 Tf (Vadodara Municipal Procurement Cell - Fictional) Tj 0 -24 Td /F1 11 Tf (Tender Ref: VMC-TEST-2026-041) Tj 0 -18 Td (Title: Supply of Office Networking Equipment) Tj 0 -28 Td (1. Eligibility requirements) Tj 0 -20 Td (1.1 Bidder must hold a valid Udyam registration.) Tj 0 -18 Td (1.2 Average annual turnover must be at least INR 25 lakh during the last three financial years.) Tj 0 -18 Td (1.3 Earnest Money Deposit (EMD): INR 50,000.) Tj 0 -18 Td (1.4 The bidder must complete delivery within 90 days of the work order.) Tj 0 -18 Td (1.5 Bid submission deadline: 15 January 2027 at 15:00 IST.) Tj ET
-endstream
+<<
+/Contents 9 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 5 0 obj
-<</Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources <</Font <</F1 7 0 R>>>> /Contents 6 0 R>>
+<<
+/Contents 10 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 6 0 obj
-<</Length 759>>
-stream
-BT /F1 18 Tf 54 740 Td (SYNTHETIC TEST DOCUMENT - NOT A REAL TENDER) Tj 0 -34 Td /F1 15 Tf (Technical and supporting documents) Tj 0 -28 Td /F1 11 Tf (2. Technical requirements) Tj 0 -20 Td (2.1 Provide a valid ISO 9001 quality management certificate.) Tj 0 -18 Td (2.2 Provide evidence of two similar completed supply orders in the last five years.) Tj 0 -18 Td (2.3 Include the manufacturer's authorization letter where applicable.) Tj 0 -28 Td (3. Submission checklist) Tj 0 -20 Td (3.1 Upload the signed bid form, Udyam certificate and turnover statements.) Tj 0 -18 Td (3.2 Attach the EMD payment receipt or an accepted exemption certificate.) Tj 0 -18 Td (3.3 All statements in this synthetic document are fictional and for software testing only.) Tj ET
-endstream
+<<
+/PageMode /UseNone /Pages 8 0 R /Type /Catalog
+>>
 endobj
 7 0 obj
-<</Type /Font /Subtype /Type1 /BaseFont /Helvetica>>
+<<
+/Author (BidSutra automated test fixture) /CreationDate (D:20261220110651+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20261220110651+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (Synthetic MSME Tender - Software Test Fixture) /Trapped /False
+>>
+endobj
+8 0 obj
+<<
+/Count 2 /Kids [ 4 0 R 5 0 R ] /Type /Pages
+>>
+endobj
+9 0 obj
+<<
+/Length 926
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 48 800 Tm (SYNTHETIC TEST DOCUMENT - NOT A REAL TENDER) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 48 765 Tm (Vadodara Municipal Procurement Cell - Fictional) Tj T* ET
+BT 1 0 0 1 48 739 Tm (Tender Ref: VMC-TEST-2026-041) Tj T* ET
+BT 1 0 0 1 48 713 Tm (Title: Supply of Office Networking Equipment) Tj T* ET
+BT 1 0 0 1 48 687 Tm (1. Eligibility requirements) Tj T* ET
+BT 1 0 0 1 48 661 Tm (1.1 Bidder must hold a valid Udyam registration.) Tj T* ET
+BT 1 0 0 1 48 635 Tm (1.2 Average annual turnover must be at least INR 25 lakh during the last three financial years.) Tj T* ET
+BT 1 0 0 1 48 609 Tm (1.3 Earnest Money Deposit \(EMD\): INR 50,000.) Tj T* ET
+BT 1 0 0 1 48 583 Tm (1.4 The bidder must complete delivery within 90 days of the work order.) Tj T* ET
+BT 1 0 0 1 48 557 Tm (1.5 Bid submission deadline: 15 January 2027 at 15:00 IST.) Tj T* ET
+ 
+endstream
+endobj
+10 0 obj
+<<
+/Length 991
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 48 800 Tm (SYNTHETIC TEST DOCUMENT - NOT A REAL TENDER) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 48 765 Tm (Technical and supporting documents) Tj T* ET
+BT 1 0 0 1 48 739 Tm (2. Technical requirements) Tj T* ET
+BT 1 0 0 1 48 713 Tm (2.1 Provide a valid ISO 9001 quality management certificate.) Tj T* ET
+BT 1 0 0 1 48 687 Tm (2.2 Provide evidence of two similar completed supply orders in the last five years.) Tj T* ET
+BT 1 0 0 1 48 661 Tm (2.3 Include the manufacturer's authorization letter where applicable.) Tj T* ET
+BT 1 0 0 1 48 635 Tm (3. Submission checklist) Tj T* ET
+BT 1 0 0 1 48 609 Tm (3.1 Upload the signed bid form, Udyam certificate and turnover statements.) Tj T* ET
+BT 1 0 0 1 48 583 Tm (3.2 Attach the EMD payment receipt or an accepted exemption certificate.) Tj T* ET
+BT 1 0 0 1 48 557 Tm (3.3 All statements in this synthetic document are fictional and for software testing only.) Tj T* ET
+ 
+endstream
 endobj
 xref
-0 8
+0 11
 0000000000 65535 f 
-0000000009 00000 n 
-0000000056 00000 n 
-0000000117 00000 n 
-0000000237 00000 n 
-0000000978 00000 n 
-0000001098 00000 n 
-0000001906 00000 n 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 000000 n 
+0000000524 000000 n 
+0000000728 000000 n 
+0000000796 000000 n 
+00000001116 00000 n 
+00000001181 00000 n 
+0000002157 000000 n 
 trailer
-<</Size 8 /Root 1 0 R>>
+<<
+/ID 
+[<baeb242a92802448060dd42cbf5d1343><baeb242a92802448060dd42cbf5d1343>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 7 0 R
+/Root 6 0 R
+/Size 11
+>>
 startxref
-1974
+3199
 %%EOF
