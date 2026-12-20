@@ -5,7 +5,7 @@ The app remains a static GitHub Pages site. Supabase provides hosted email/passw
 ## 1. Create/configure Supabase
 1. Create a Supabase project.
 2. Open SQL Editor and run `supabase/migrations/0001_workspace_data.sql`.
-3. In Authentication → URL Configuration, set Site URL to your GitHub Pages origin and add the exact callback URL, including the project path, to Redirect URLs.
+3. In Authentication → URL Configuration, set Site URL to `https://bidsutra.bd/` and add `https://bidsutra.bd/**` to Redirect URLs. If you also use the GitHub Pages address, add `https://hxtcrypto.github.io/BidSutra/**` too. The confirmation link must return to the exact host where the user started sign-up; do not use a different host for the confirmation click.
 4. In Authentication → Providers → Email, enable email/password. Keep email confirmation enabled for production. Configure SMTP before public launch; Supabase's default mail service is rate-limited.
 5. In Authentication → Rate Limits, retain sensible email and token limits. Consider CAPTCHA/Turnstile for public sign-up.
 
