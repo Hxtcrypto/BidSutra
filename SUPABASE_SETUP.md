@@ -6,8 +6,9 @@ The app remains a static GitHub Pages site. Supabase provides hosted email/passw
 1. Create a Supabase project.
 2. Open SQL Editor and run `supabase/migrations/0001_workspace_data.sql`.
 3. In Authentication → URL Configuration, set Site URL to `https://bidsutra.bd/` and add `https://bidsutra.bd/**` to Redirect URLs. If you also use the GitHub Pages address, add `https://hxtcrypto.github.io/BidSutra/**` too. The confirmation link must return to the exact host where the user started sign-up; do not use a different host for the confirmation click.
-4. In Authentication → Providers → Email, enable email/password. Keep email confirmation enabled for production. Configure SMTP before public launch; Supabase's default mail service is rate-limited.
-5. In Authentication → Rate Limits, retain sensible email and token limits. Consider CAPTCHA/Turnstile for public sign-up.
+4. In Authentication → Providers → Email, enable email/password. Keep email confirmation enabled for production.
+5. Configure a dedicated SMTP provider in Authentication → SMTP Settings (for example, Amazon SES, Postmark, Resend, or another provider you control). Verify your sending domain and configure SPF, DKIM and DMARC. Supabase's built-in email service is restricted and rate-limited; custom SMTP raises the Supabase-side restriction but the SMTP provider still has its own sending quotas, reputation controls and anti-abuse limits. No legitimate email service guarantees unlimited sending.
+6. In Authentication → Rate Limits, set limits appropriate to your provider's documented quota and abuse protections. Do not disable protections or promise unlimited confirmation emails. Consider CAPTCHA/Turnstile for public sign-up.
 
 ## 2. Add the public browser keys
 Edit `supabase-config.js`: set `url` to the Project URL and `anonKey` to the publishable key (or legacy anon key) from Project Settings → API.
@@ -33,7 +34,8 @@ Commit/push the branch to GitHub and enable GitHub Pages for the branch after re
 - Existing browser-local data is not automatically migrated. Export/backup needed data before switching.
 
 ## Verification checklist
-- [ ] Sign up; confirmation email arrives.
+- [ ] Sign up; confirmation email arrives through the configured custom SMTP provider.
+- [ ] Request a resend from the sign-up success message; verify throttling/error messages are clear and the newest email link works.
 - [ ] Confirm email and sign in.
 - [ ] Refresh page; session remains active.
 - [ ] Save profile, tender, checklist and amendment; refresh and confirm persistence.
