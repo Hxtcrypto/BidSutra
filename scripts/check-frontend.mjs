@@ -7,4 +7,8 @@ assert.ok(scripts.length, 'No inline application script was found in index.html'
 const app = scripts.at(-1)[1];
 assert.ok(app.trim(), 'The application script is empty');
 new Function(app);
-console.log('PASS frontend JavaScript syntax');
+
+assert.match(app, /async function flushPersist\(\)/, 'Pending workspace saves must be flushable before logout');
+assert.match(app, /await flushPersist\(\)/, 'Logout must wait for pending workspace saves');
+assert.match(app, /await sb\.auth\.signOut\(\)/, 'Hosted logout must revoke the Supabase session');
+console.log('PASS frontend syntax and Supabase logout/save guards');
