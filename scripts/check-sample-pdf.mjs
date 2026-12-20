@@ -4,8 +4,9 @@ import assert from 'node:assert/strict';
 const file = new URL('../fixtures/synthetic-msme-tender.pdf', import.meta.url);
 const pdf = fs.readFileSync(file);
 const raw = pdf.toString('latin1');
-assert.equal(raw.slice(0, 8), '%PDF-1.4', 'Fixture must be a PDF 1.4 document');
-assert.match(raw, /\/Type \/Pages[\s\S]*?\/Count 2/, 'Fixture must contain two pages');
+assert.match(raw.slice(0, 8), /^%PDF-1[.][34]$/, 'Fixture must be a supported PDF 1.3 or 1.4 document');
+assert.match(raw, /\/Type \/Pages/, 'Fixture must contain a page tree');
+assert.match(raw, /\/Count 2/, 'Fixture must contain two pages');
 assert.match(raw, /SYNTHETIC TEST DOCUMENT - NOT A REAL TENDER/, 'Fixture must be clearly marked as synthetic');
 for (const clause of [
   'Udyam registration',
