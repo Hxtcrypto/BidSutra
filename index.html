@@ -205,6 +205,19 @@ function setSyncState(value){syncState=value;const el=$('#syncstate');if(el)el.t
 async function writeWorkspace(uid,payload){if(auth.state!=='in'||auth.uid!==uid||!sb)return;const {error}=await sb.from('workspace_data').upsert({user_id:uid,data:payload,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;setSyncState('Saved to account');if(warn){warn='';render()}}
 function persist(){clearTimeout(svT);if(auth.state!=='in'||mode!=='supabase'||!sb||!auth.uid)return;if(!navigator.onLine){setSyncState('Offline · changes pending');return}setSyncState('Saving…');const uid=auth.uid,payload=JSON.parse(JSON.stringify(S));svT=setTimeout(()=>{saveChain=saveChain.then(()=>writeWorkspace(uid,payload)).catch(e=>{if(auth.state==='in'&&auth.uid===uid){setSyncState('Save failed · retry');warn='Save failed: '+(e.message||'check your connection and workspace_data RLS policies.');render()}})},700)}
 async function flushPersist(){clearTimeout(svT);if(auth.state!=='in'||mode!=='supabase'||!sb||!auth.uid)return;const uid=auth.uid,payload=JSON.parse(JSON.stringify(S));saveChain=saveChain.then(()=>writeWorkspace(uid,payload));await saveChain;setSyncState('Saved to account')}
+// Surface Supabase email-confirmation callback failures instead of silently returning to login.
+function readAuthCallbackError(){
+ const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.replace(/^#/,'').replace(/^\//,''));
+ const code=q.get('error_code')||h.get('error_code')||q.get('error')||h.get('error');
+ if(!code)return '';
+ const detail=q.get('error_description')||h.get('error_description')||'';
+ const msg=detail.replace(/\+/g,' ');
+ if(/expired|invalid.*otp|otp.*invalid/i.test(code+' '+msg))return 'This confirmation link has expired or was already used. Request a fresh sign-up email and open the newest link on this same domain.';
+ if(/access_denied/i.test(code))return 'Email confirmation was declined or cancelled. Request a new confirmation email and try again.';
+ return 'Email confirmation could not be completed: '+(msg||code)+'. Request a new confirmation email if needed.';
+}
+const authCallbackError=readAuthCallbackError();
+if(authCallbackError){err=authCallbackError;history.replaceState(null,'',location.pathname+location.hash.replace(/access_token=[^&]*/g,'').replace(/refresh_token=[^&]*/g,''));}
 let mode='supabase',sb=null;step='in';
 async function begin2fa(){try{sec=await api('POST','/api/2fa/begin')}catch(e){err=e.message}}
 async function boot(){
