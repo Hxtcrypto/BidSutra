@@ -1,0 +1,42 @@
+name: BidSutra browser video
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright
+        run: npm install --no-save --package-lock=false playwright
+      - name: Install Chromium
+        run: npx playwright install chromium
+      - name: Start BidSutra static site
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/bidsutra-http.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/bidsutra-http.log
+          exit 1
+      - name: Run browser smoke test and record video
+        run: node scripts/e2e-video.mjs
+      - name: Upload test video and screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bidsutra-browser-test-video
+          path: |
+            test-results/videos/
+            test-results/bidsutra-auth-screen.png
+          if-no-files-found: warn
+          retention-days: 14
